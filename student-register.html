@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <h2>Student Registration</h2>
+
+        <input type="text" id="stuName" placeholder="Student Name" required>
+        <input type="text" id="stuRoll" placeholder="Roll Number" required>
+        <input type="email" id="stuEmail" placeholder="Email ID" required>
+        <input type="password" id="stuPass" placeholder="Password" required>
+        <input type="password" id="stuConfirmPass" placeholder="Confirm Password" required>
+        <button class="login-btn" onclick="studentRegister()">Register</button>
+
+        <p class="register-text">
+            Already have an account?
+            <a href="student-login.html">Login</a>
+        </p>
+    </div>
+</div>
+
+<script>
+function studentRegister() {
+    const name = document.getElementById("stuName").value;
+    const roll = document.getElementById("stuRoll").value;
+    const email = document.getElementById("stuEmail").value;
+    const pass = document.getElementById("stuPass").value;
+    const confirmPass = document.getElementById("stuConfirmPass").value;
+
+    if(!name || !roll || !email || !pass || !confirmPass) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    if(pass !== confirmPass) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    // Save in localStorage
+    localStorage.setItem("stuName", name);
+    localStorage.setItem("stuRoll", roll);
+    localStorage.setItem("stuEmail", email);
+    localStorage.setItem("stuPassword", pass);
+
+    alert("Registration successful! Logging in...");
+    window.location.href = "student-dashboard.html"; // Redirect to dashboard
+}
+</script>
+
+</body>
+</html>

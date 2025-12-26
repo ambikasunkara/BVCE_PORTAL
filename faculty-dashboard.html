@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Faculty Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <span>Welcome, Faculty!</span>
+    <button onclick="logout()" style="margin-left:auto; padding:4px 8px; cursor:pointer; background:#f39c12; border:none; color:white;">Logout</button>
+</div>
+
+<!-- Header -->
+<header>
+    <h1>Faculty Dashboard</h1>
+</header>
+
+<!-- Navigation -->
+<nav>
+    <a href="#">Profile</a>
+    <a href="#">Courses</a>
+    <a href="#">Exams</a>
+    <a href="'#">Post Attendence</a>
+    <a href="#">Research</a>
+    <a href="#">Contact</a>
+</nav>
+
+<!-- Dashboard Content -->
+<section class="updates">
+    <h2>Dashboard</h2>
+    <p>Welcome to your faculty dashboard! Here you can manage your courses, track exams, and view research updates.</p>
+</section>
+
+<footer>
+    <p>© 2025 BVC Engineering College. All Rights Reserved.</p>
+</footer>
+
+<script>
+function logout() {
+    alert("You have been logged out.");
+    window.location.href = "faculty-login.html";
+}
+</script>
+
+</body>
+</html>

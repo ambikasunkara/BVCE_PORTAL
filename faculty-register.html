@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Faculty Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <h2>Faculty Registration</h2>
+
+        <input type="text" id="facName" placeholder="Faculty Name" required>
+        <input type="text" id="facID" placeholder="Faculty ID" required>
+        <input type="email" id="facEmail" placeholder="Email ID" required>
+        <input type="password" id="facPass" placeholder="Password" required>
+        <input type="password" id="facConfirmPass" placeholder="Confirm Password" required>
+        <button class="login-btn" onclick="facultyRegister()">Register</button>
+
+        <p class="register-text">
+            Already have an account?
+            <a href="faculty-login.html">Login</a>
+        </p>
+    </div>
+</div>
+
+<script>
+function facultyRegister() {
+    const name = document.getElementById("facName").value;
+    const id = document.getElementById("facID").value;
+    const email = document.getElementById("facEmail").value;
+    const pass = document.getElementById("facPass").value;
+    const confirmPass = document.getElementById("facConfirmPass").value;
+
+    if(!name || !id || !email || !pass || !confirmPass) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    if(pass !== confirmPass) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    // Save in localStorage
+    localStorage.setItem("facName", name);
+    localStorage.setItem("facID", id);
+    localStorage.setItem("facEmail", email);
+    localStorage.setItem("facPassword", pass);
+
+    alert("Registration successful! Logging in...");
+    window.location.href = "faculty-dashboard.html"; // Redirect to dashboard
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Faculty Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <h2>Faculty Login</h2>
+
+        <input type="text" id="facUser" placeholder="Faculty Name" required>
+        <input type="password" id="facPass" placeholder="Password" required>
+        <button class="login-btn" onclick="facultyLogin()">Login</button>
+
+        <p class="register-text">
+            Don’t have an account?
+            <a href="faculty-register.html">Register</a>
+        </p>
+    </div>
+</div>
+
+<script>
+function facultyLogin() {
+    const username = document.getElementById("facUser").value;
+    const password = document.getElementById("facPass").value;
+
+    const savedName = localStorage.getItem("facName");
+    const savedPassword = localStorage.getItem("facPassword");
+
+    if (!savedName || !savedPassword) {
+        alert("You are not registered! Please register first.");
+        return;
+    }
+
+    if (username === savedName && password === savedPassword) {
+        alert("Login successful!");
+        window.location.href = "faculty-dashboard.html"; // Redirect to dashboard
+    } else {
+        alert("Incorrect username or password!");
+    }
+}
+</script>
+
+</body>
+</html>
